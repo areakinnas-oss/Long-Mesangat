@@ -92,35 +92,45 @@
     });
 
     if (filtered.length === 0) {
+      villagesGrid.dataset.count = "0";
       villagesGrid.innerHTML = `<div class="empty-state">Tidak ditemukan desa yang cocok dengan pencarian "<strong>${escapeHtml(q)}</strong>".</div>`;
       return;
     }
 
+    villagesGrid.dataset.count = String(filtered.length);
+    const showFeaturedOrigin =
+      currentVillageFilter === "all" && !q && filtered.length === 7;
+
     villagesGrid.innerHTML = filtered
-      .map(
-        (v) => `
-      <article class="village-card reveal is-visible">
-        <div class="village-card-top">
-          <span class="village-code">${escapeHtml(v.code)}</span>
-          <span class="village-tag ${v.isOrigin ? "village-tag--origin" : ""}">${v.isOrigin ? "Desa Induk" : "Eks-UPT"}</span>
+      .map((v) => {
+        const isFeatured = showFeaturedOrigin && v.isOrigin;
+        return `
+      <article class="village-card ${isFeatured ? "village-card--featured" : ""} reveal is-visible">
+        <div class="village-card-body">
+          <div class="village-card-top">
+            <span class="village-code">${escapeHtml(v.code)}</span>
+            <span class="village-tag ${v.isOrigin ? "village-tag--origin" : ""}">${v.isOrigin ? "Desa Induk" : "Eks-UPT"}</span>
+          </div>
+          <h3 class="village-name">${escapeHtml(v.name)}</h3>
+          <p class="village-status">${escapeHtml(v.origin)}</p>
+          <p class="village-summary">${escapeHtml(v.summary)}</p>
         </div>
-        <h3 class="village-name">${escapeHtml(v.name)}</h3>
-        <p class="village-status">${escapeHtml(v.origin)}</p>
-        <p class="village-summary">${escapeHtml(v.summary)}</p>
-        <div class="village-meta">
-          <span>Kepala Desa: <strong>${escapeHtml(v.head)}</strong></span>
-          <span>Catatan: ${escapeHtml(v.populationNote)}</span>
+        <div class="village-card-side">
+          <div class="village-meta">
+            <span>Kepala Desa: <strong>${escapeHtml(v.head)}</strong></span>
+            <span>Catatan: ${escapeHtml(v.populationNote)}</span>
+          </div>
+          <div class="village-actions">
+            <button type="button" class="link-arrow" data-open-village="${escapeHtml(v.id)}">
+              Detail desa ${ICON_ARROW}
+            </button>
+            <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="link-muted" title="Buka portal resmi ${escapeHtml(v.name)}">
+              Portal resmi ${ICON_EXT}
+            </a>
+          </div>
         </div>
-        <div class="village-actions">
-          <button type="button" class="link-arrow" data-open-village="${escapeHtml(v.id)}">
-            Detail desa ${ICON_ARROW}
-          </button>
-          <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="link-muted" title="Buka portal resmi ${escapeHtml(v.name)}">
-            Portal resmi ${ICON_EXT}
-          </a>
-        </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
 
     villagesGrid.querySelectorAll("[data-open-village]").forEach((btn) => {
@@ -133,7 +143,9 @@
 
   const openVillageModal = (v) => {
     if (!villageModal) return;
-    document.getElementById("vm-tag").textContent = v.origin;
+    const vmTag = document.getElementById("vm-tag");
+    vmTag.textContent = v.origin;
+    vmTag.className = v.isOrigin ? "village-tag village-tag--origin" : "village-tag";
     document.getElementById("vm-title").textContent = v.name;
     document.getElementById("vm-subtitle").textContent = `Kecamatan Long Mesangat · Kabupaten Kutai Timur`;
     document.getElementById("vm-code").textContent = v.code;
@@ -198,6 +210,7 @@
     const filtered = NEWS_ITEMS.filter(
       (n) => currentNewsFilter === "all" || n.category === currentNewsFilter
     );
+    newsGrid.dataset.count = String(filtered.length);
     newsGrid.innerHTML = filtered
       .map(
         (n) => `
@@ -358,7 +371,7 @@
       const mailtoUrl = `mailto:kantorcamatlongmesangat@gmail.com?subject=${subject}&body=${body}`;
 
       formFeedback.className = "form-feedback is-visible form-feedback--success";
-      formFeedback.innerHTML = `Terima kasih, <strong>${escapeHtml(nama)}</strong>. Pesan Anda telah siap dikirim. <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:600;">Klik di sini untuk mengirim via aplikasi email</a> atau sampaikan langsung melalui portal resmi kecamatan.`;
+      formFeedback.innerHTML = `Terima kasih, <strong>${escapeHtml(nama)}</strong>. Pesan Anda telah siap dikirim. <a href="${mailtoUrl}" class="form-feedback-link">Klik di sini untuk mengirim via aplikasi email</a> atau sampaikan langsung melalui portal resmi kecamatan.`;
       feedbackForm.reset();
     });
   }
@@ -377,9 +390,16 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.04, rootMargin: "0px 0px -16px 0px" }
     );
-    revealEls.forEach((el) => observer.observe(el));
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add("is-visible");
+      } else {
+        observer.observe(el);
+      }
+    });
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }

@@ -72,8 +72,8 @@
   <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Menu Navigasi">
     <div class="mobile-drawer-panel">
       <div class="mobile-drawer-head">
-        <span class="brand-name" style="font-family: var(--font-serif); font-weight: 600;">Long Mesangat</span>
-        <button type="button" id="drawer-close" aria-label="Tutup menu" style="padding: 0.35rem;">
+        <span class="brand-name drawer-brand">Long Mesangat</span>
+        <button type="button" id="drawer-close" class="drawer-close" aria-label="Tutup menu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
@@ -103,22 +103,23 @@
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
-      <span class="hero-caption">Ilustrasi lanskap pedalaman Kalimantan Timur</span>
-
       <div class="container hero-content">
         <p class="hero-location">Kabupaten Kutai Timur · Kalimantan Timur</p>
         <h1 class="hero-title">Kecamatan Long Mesangat</h1>
         <p class="hero-lead">
           Gerbang agraris dan kemajemukan di pedalaman Kutai Timur. Memayungi tujuh desa definitif dengan semangat gotong royong, potensi pangan strategis, dan komitmen pelayanan publik yang transparan.
         </p>
-        <div class="hero-actions">
-          <a href="#desa" class="btn btn--gold">
-            Jelajahi 7 Desa
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
-            </svg>
-          </a>
-          <a href="#layanan" class="btn btn--outline-light">Informasi Layanan Publik</a>
+        <div class="hero-bottom-row">
+          <div class="hero-actions">
+            <a href="#desa" class="btn btn--gold">
+              Jelajahi 7 Desa
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#layanan" class="btn btn--outline-light">Informasi Layanan Publik</a>
+          </div>
+          <span class="hero-caption">Ilustrasi lanskap pedalaman Kalimantan Timur</span>
         </div>
       </div>
 
@@ -201,7 +202,7 @@
             <p>
               Terdiri atas 1 desa induk (Desa Melan) dan 6 desa eks-Unit Pemukiman Transmigrasi (UPT) Muara Ancalong seluas ±14.310 hektare, Long Mesangat tumbuh menjadi kawasan majemuk yang memadukan kearifan lokal masyarakat adat Kutai dan Dayak dengan semangat warga perantau dari Jawa, Sunda, Madura, dan daerah lainnya.
             </p>
-            <p style="font-size: 0.82rem; color: var(--ink-muted);">
+            <p class="profile-footnote">
               *Data agregat resmi merujuk Sensus Penduduk 2010 (2.363 laki-laki, 2.033 perempuan; kepadatan ±10 jiwa/km²). Pembaruan jumlah penduduk tahunan dikelola oleh Disdukcapil Kabupaten Kutai Timur.
             </p>
 
@@ -224,7 +225,7 @@
               “Terwujudnya Kutai Timur Tangguh, Mandiri, dan Berdaya Saing”
             </blockquote>
             <p class="visi-source">
-              Sumber: Portal resmi Pemerintah Kecamatan Long Mesangat (<a href="https://longmesangat.kutaitimurkab.go.id/pages/visi-dan-misi_MzI=" target="_blank" rel="noopener noreferrer" style="color: var(--emerald); text-decoration: underline;">longmesangat.kutaitimurkab.go.id</a>).
+              Sumber: Portal resmi Pemerintah Kecamatan Long Mesangat (<a href="https://longmesangat.kutaitimurkab.go.id/pages/visi-dan-misi_MzI=" target="_blank" rel="noopener noreferrer" class="inline-link">longmesangat.kutaitimurkab.go.id</a>).
             </p>
           </div>
           <ol class="misi-list">
@@ -520,7 +521,7 @@
           </a>
         </div>
 
-        <div class="filter-tabs reveal" role="tablist" aria-label="Filter kategori berita" style="margin-bottom: 1.75rem;">
+        <div class="filter-tabs news-tabs reveal" role="tablist" aria-label="Filter kategori berita">
           <button type="button" class="filter-tab is-active" data-news-filter="all" role="tab" aria-selected="true">Semua</button>
           <button type="button" class="filter-tab" data-news-filter="Pemerintahan" role="tab" aria-selected="false">Pemerintahan</button>
           <button type="button" class="filter-tab" data-news-filter="Infrastruktur" role="tab" aria-selected="false">Infrastruktur</button>
@@ -587,16 +588,18 @@
                 </div>
                 <div class="coord-row">
                   <span>Prakiraan Cuaca</span>
-                  <span><a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/64.08.18" target="_blank" rel="noopener noreferrer" style="color: var(--emerald); text-decoration: underline;">BMKG 64.08.18</a></span>
+                  <span><a href="https://www.bmkg.go.id/cuaca/prakiraan-cuaca/64.08.18" target="_blank" rel="noopener noreferrer" class="inline-link">BMKG 64.08.18</a></span>
                 </div>
               </div>
             </div>
-            <p style="font-size: 0.78rem; color: var(--ink-muted); margin-top: 0;">
-              *Estimasi jarak darat mengacu pada catatan profil Desa Segoi Makmur (Long Mesangat).
-            </p>
-            <a href="https://www.openstreetmap.org/?mlat=0.571954&amp;mlon=116.721557#map=11/0.5720/116.7216" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
-              Buka Peta Interaktif Penuh
-            </a>
+            <div class="map-info-footer">
+              <p class="map-footnote">
+                *Estimasi jarak darat mengacu pada catatan profil Desa Segoi Makmur (Long Mesangat).
+              </p>
+              <a href="https://www.openstreetmap.org/?mlat=0.571954&amp;mlon=116.721557#map=11/0.5720/116.7216" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm map-cta">
+                Buka Peta Interaktif Penuh
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -609,8 +612,8 @@
       <div class="container">
         <div class="section-header reveal">
           <span class="eyebrow eyebrow--light">Pelayanan Masyarakat</span>
-          <h2 class="section-title" style="color: #fff;">Layanan Publik &amp; Kontak Kantor Camat</h2>
-          <p class="section-lead" style="color: var(--ink-on-dark-muted);">
+          <h2 class="section-title section-title--light">Layanan Publik &amp; Kontak Kantor Camat</h2>
+          <p class="section-lead section-lead--light">
             Informasi layanan administrasi kependudukan, keterbukaan informasi publik, serta kanal aspirasi warga Kecamatan Long Mesangat.
           </p>
         </div>
@@ -641,33 +644,33 @@
         <div class="contact-layout">
           <div class="contact-info-list reveal">
             <div class="contact-row">
-              <div>
+              <div class="contact-row-content">
                 <p class="contact-label">Alamat Kantor Camat</p>
                 <p class="contact-value">Jl. Pembangunan RT.010, Desa Sumber Sari, Kec. Long Mesangat, Kab. Kutai Timur, Kalimantan Timur (75654–75656)</p>
               </div>
               <button type="button" class="copy-btn" data-copy="Jl. Pembangunan RT.010 Desa Sumber Sari, Kec. Long Mesangat, Kab. Kutai Timur, Kalimantan Timur">Salin</button>
             </div>
             <div class="contact-row">
-              <div>
+              <div class="contact-row-content">
                 <p class="contact-label">Telepon / Layanan Warga</p>
                 <p class="contact-value mono">(+62) 812-5062-3351</p>
               </div>
               <button type="button" class="copy-btn" data-copy="+6281250623351">Salin</button>
             </div>
             <div class="contact-row">
-              <div>
+              <div class="contact-row-content">
                 <p class="contact-label">Email Resmi</p>
-                <p class="contact-value">kantorcamatlongmesangat@gmail.com</p>
+                <p class="contact-value contact-value--email">kantorcamatlongmesangat@gmail.com</p>
               </div>
               <button type="button" class="copy-btn" data-copy="kantorcamatlongmesangat@gmail.com">Salin</button>
             </div>
             <div class="contact-row">
-              <div>
+              <div class="contact-row-content">
                 <p class="contact-label">Jam Pelayanan</p>
                 <p class="contact-value">
                   Senin – Kamis: <span class="mono">08.00 – 15.30 WITA</span><br />
                   Jumat: <span class="mono">08.00 – 11.30 WITA</span><br />
-                  <span style="color: var(--ink-on-dark-muted); font-size: 0.84rem;">Sabtu, Minggu &amp; Hari Libur Nasional: Tutup</span>
+                  <span class="hours-closed">Sabtu, Minggu &amp; Hari Libur Nasional: Tutup</span>
                 </p>
               </div>
             </div>
@@ -703,7 +706,7 @@
                 </div>
               </div>
               <div class="form-actions">
-                <span style="font-size: 0.78rem; color: var(--ink-muted);">Pesan diteruskan ke email resmi kantor camat.</span>
+                <span class="form-hint">Pesan diteruskan ke email resmi kantor camat.</span>
                 <button type="submit" class="btn btn--primary">Siapkan Pesan</button>
               </div>
               <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
